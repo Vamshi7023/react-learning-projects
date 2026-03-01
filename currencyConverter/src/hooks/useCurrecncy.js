@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 
 function currencyConverter(currency){
-    const [data,setData] = useState();
+    const [data,setData] = useState({});
     useEffect(()=>{
 
         fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/${currency}.json`)
         .then((res)=>{
-            res.json();
+            return res.json();
         })
         .then((res)=>{
             setData(res[currency]);
         })
 
-        return data;
     },[currency])
+    
+    return data;
 }
 
 export default currencyConverter;
