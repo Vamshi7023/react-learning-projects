@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import InputBox from "./components/inputbox";
+import InputBox from "./Components/InputBox";
 import useCurrencyInfo from './hooks/useCurrecncy'
 
 
@@ -33,22 +33,21 @@ function App() {
         }}
     >
         <div className="w-full">
-            <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-white/30">
+            <div className="w-full max-w-md mx-auto border border-gray-600/30 rounded-lg p-5 backdrop-blur-sm bg-white/30">
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
                         convert()
-                       
                     }}
                 >
                     <div className="w-full mb-1">
                         <InputBox
                             label="From"
                             amount={amount}
-                            currencyOptions={options}
-                            currencyChanged={(currency) => setFrom(currency)}
+                            currencyOption={options}
+                            onAmountChange = {(amount) => setAmount(amount)}
+                            onCurrencyChange={(currency) => setFrom(currency)}
                             currency={from}
-                            amountChanged={(amount) => setAmount(amount)}
                         />
                     </div>
                     <div className="relative w-full h-0.5">
@@ -64,10 +63,10 @@ function App() {
                         <InputBox
                             label="To"
                             amount={convertedAmount}
-                            currencyOptions={options}
-                            currencyChanged={(currency) => setTo(currency)}
+                            currencyOption={options}
+                            onCurrencyChange={(currency) => setTo(currency)}
                             currency={to}
-                            amountDisabled
+                            amountDisable
                         />
                     </div>
                     <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg">

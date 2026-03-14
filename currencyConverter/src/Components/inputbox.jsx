@@ -1,28 +1,31 @@
-import { useState } from "react";
+import { useId} from "react";
 import useCurrency from "../hooks/useCurrecncy";
 function InputBox({
   label,
   amount,
   currency,
-  amountChanged,
-  currencyChanged,
-  currencyOptions = [],
-  amountDisabled = false,
-  currencyDisabled = false,
+  onAmountChange,
+  onCurrencyChange,
+  currencyOption = [],
+  amountDisable = false,
+  currencyDisable = false,
   className = "",
 }) {
+  const inputId = useId();
   return (
+
     <div className={`bg-white p-3 rounded-lg text-sm flex `}>
       <div className="w-1/2">
-        <label className="text-black/40 mb-2 inline-block">{label}</label>
+        <label htmlFor={inputId} className="text-black/40 mb-2 inline-block">{label}</label>
         <input
+        id={inputId}
           className="outline-none w-full bg-transparent py-1.5"
           type="number"
           placeholder="Amount"
           value={amount}
-          disabled={amountDisabled}
+          disabled={amountDisable}
           onChange={(e) => {
-            amountChanged && amountChanged(Number(e.target.value));
+            onAmountChange && onAmountChange(Number(e.target.value));
           }}
         />
       </div>
@@ -31,12 +34,12 @@ function InputBox({
         <select
           className="rounded-lg px-1 py-1 bg-gray-100 cursor-pointer outline-none"
           value={currency}
-          disabled = {currencyDisabled}
+          disabled = {currencyDisable}
           onChange={(e) => {
-            currencyChanged && currencyChanged(e.target.value);
+            onCurrencyChange && onCurrencyChange(e.target.value);
           }}
         >
-          {currencyOptions.map((currency) => (
+          {currencyOption.map((currency) => (
             <option key={currency} value={currency}>
               {currency}
             </option>
